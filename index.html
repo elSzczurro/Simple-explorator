@@ -67,10 +67,10 @@ footer a{color:var(--accent)}
 
 <script>
 // Jeśli strona stoi poza github.io, wpisz tu swoje dane:
-var USER = "elSzczurro", REPO = "";
+var USER = "elSzczurro", REPO = "Simple-explorator";
 (function () {
   var h = location.hostname, parts = location.pathname.split("/").filter(Boolean);
-  if (h.slice(-10) === "github.io") {
+  if (/github\.io$/.test(h)) {
     USER = h.split(".")[0];
     if (parts[0]) REPO = parts[0];
   }
