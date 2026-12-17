@@ -1,0 +1,28 @@
+name: file_explorer
+description: Simple Explorator - prosty eksplorator plików z podglądem i rozpakowywaniem ZIP.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  archive: ^3.6.1
+  open_filex: ^4.5.0
+  path: ^1.9.0
+  permission_handler: ^11.3.1
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon.png"
+  adaptive_icon_background: "#5B6CFF"
+  adaptive_icon_foreground: "assets/icon_fg.png"
+
+flutter:
+  uses-material-design: true
