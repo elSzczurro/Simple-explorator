@@ -2,7 +2,13 @@ name: Build APK
 
 on:
   push:
+    paths-ignore:
+      - 'index.html'
+      - 'README.md'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -42,8 +48,18 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons
           flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../SimpleExplorator.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: simple-explorator-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          path: SimpleExplorator.apk
+
+      - name: Publikacja w Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Simple Explorator (najnowsza wersja)
+          make_latest: true
+          files: SimpleExplorator.apk
+          
